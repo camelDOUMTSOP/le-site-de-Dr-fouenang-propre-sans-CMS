@@ -1,85 +1,50 @@
 /** DONNÉES DU CABINET **/
 
 const SERVICES = [
-    { title: "Prothèses Fixes & Bridges", desc: "Retrouvez le confort d'une dentition complète et fonctionnelle. Nos bridges céramo-métalliques permettent de remplacer une ou plusieurs dents manquantes en s'appuyant sur les dents voisines.", icon: "fa-tooth" },
-    { title: "Stomatologie", desc: "Pathologies de la bouche et des mâchoires, expertise médicale complète.", icon: "fa-stethoscope" },
-    { title: "Travaux de Prothèse", desc: "Conception de prothèses fixes (couronnes) et mobiles sur-mesure.", icon: "fa-teeth-open" },
-    { title: "Soins Conservateurs", desc: "Traitement des caries et préservation de vos dents naturelles.", icon: "fa-shield-heart" },
-    { title: "Esthétique Dentaire", desc: "Blanchiment professionnel et facettes pour un sourire parfait.", icon: "fa-wand-magic-sparkles" }
+    { title: "Prothèses Fixes & Bridges", desc: "Retrouvez le confort d'une dentition complète et fonctionnelle. Nos bridges céramo-métalliques permettent de remplacer une ou plusieurs dents manquantes en s'appuyant sur les dents voisines.", icon: "tooth" },
+    { title: "Stomatologie", desc: "Pathologies de la bouche et des mâchoires, expertise médicale complète.", icon: "stethoscope" },
+    { title: "Travaux de Prothèse", desc: "Conception de prothèses fixes (couronnes) et mobiles sur-mesure.", icon: "teeth-open" },
+    { title: "Soins Conservateurs", desc: "Traitement des caries et préservation de vos dents naturelles.", icon: "shield-heart" },
+    { title: "Esthétique Dentaire", desc: "Blanchiment professionnel et facettes pour un sourire parfait.", icon: "wand-magic-sparkles" }
 ];
 
+/* Galerie « Immersion dans notre cabinet » : uniquement le cabinet et l'équipe.
+   Les photos cliniques (bouches, bagues, moulage) sont dans « Résultats ». */
 const GALLERY_ITEMS = [
-    { type: 'image', src: 'GAL1.webp' },
-    { type: 'image', src: 'GAL2.webp' },
-    { type: 'image', src: 'GAL3.webp' },
-    { type: 'image', src: 'GAL4.webp' },
-    { type: 'image', src: 'GAL5.webp' },
-    { type: 'image', src: 'GAL6.webp' },
-    { type: 'image', src: 'GAL7.webp' },
-    { type: 'image', src: 'GAL8.webp' },
-    { type: 'image', src: 'GAL10.webp' },
-    { type: 'image', src: 'GAL11.webp' },
-    { type: 'image', src: 'GAL13.webp' },
-    { type: 'image', src: 'GAL14.webp' }
+    { src: '/GAL13.webp', w: 1600, h: 1066, alt: "Le Dr Fouenang examine un jeune patient au fauteuil" },
+    { src: '/GAL14.webp', w: 1600, h: 1066, alt: "Le Dr Fouenang au travail dans la salle de soins, une assistante en arrière-plan" },
+    { src: '/GAL10.webp', w: 1080, h: 715, alt: "Le Dr Fouenang et son équipe en blouse au cabinet" },
+    { src: '/GAL6.webp',  w: 1080, h: 715, alt: "Soin dentaire en cours au cabinet d'Akwa" },
+    { src: '/GAL7.webp',  w: 1080, h: 715, alt: "Le Dr Fouenang soigne une patiente installée au fauteuil" },
+    { src: '/GAL8.webp',  w: 1080, h: 715, alt: "Le Dr Fouenang concentré pendant un soin" }
 ];
 
+/* Résultats cliniques.
+   - type 'ba'    : photo comparative, moitié gauche = avant, moitié droite = après
+   - type 'photo' : photo clinique simple (traitement en cours, prothèse…)
+   - soin         : nom du soin affiché sous la photo — À FAIRE VALIDER PAR LE CABINET
+                    (laisser vide tant que le cabinet n'a pas confirmé)
+   - sensitive    : image de chirurgie (sang) floutée derrière un avertissement
+   Avant toute publication, le cabinet doit confirmer l'accord écrit des patients. */
 const BEFORE_AFTER = [
-    { title: 'Cas Clinique #1', img: 'AVAP1.webp' },
-    { title: 'Cas Clinique #2', img: 'AVAP2.webp' },
-    { title: 'Cas Clinique #3', img: 'AV AP3.webp' },
-    { title: 'Cas Clinique #4', img: 'AV AP4.webp' },
-    { title: 'Cas Clinique #5', img: 'AVAP3.webp' },
-    { title: 'Cas Clinique #6', img: 'AVAP6.webp' },
-    { title: 'Cas Clinique #7', img: 'AVAP7.webp' }
+    { type: 'ba', img: '/AVAP1.webp', soin: '', alt: "Comparaison avant / après d'un traitement des dents antérieures" },
+    { type: 'ba', img: '/AVAP2.webp', soin: '', alt: "Comparaison avant / après d'un traitement dentaire" },
+    { type: 'ba', img: '/av-ap3.webp', soin: '', alt: "Comparaison avant / après d'un traitement des incisives" },
+    { type: 'ba', img: '/AVAP6.webp', soin: '', alt: "Comparaison avant / après d'un traitement des dents du haut" },
+    { type: 'ba', img: '/AVAP7.webp', soin: '', sensitive: true, alt: "Comparaison avant / après d'une intervention chirurgicale et de la pose de dents" },
+    { type: 'photo', img: '/GAL2.webp', soin: 'Prothèse dentaire : du modèle à la bouche', alt: "Prothèse dentaire sur modèle en plâtre, puis en place chez le patient" },
+    { type: 'photo', img: '/GAL4.webp', soin: 'Orthodontie : traitement par bagues', alt: "Patient porteur de bagues orthodontiques" },
+    { type: 'photo', img: '/GAL3.webp', soin: 'Orthodontie : traitement par bagues', alt: "Sourire d'un patient porteur de bagues orthodontiques" },
+    { type: 'photo', img: '/GAL1.webp', soin: 'Appareil orthodontique amovible', alt: "Appareil orthodontique amovible posé sur un moulage dentaire" }
 ];
 
-// Articles de secours (Fallback si le CMS n'a pas encore publié d'articles)
-const BLOG_POSTS = [
-    {
-        tag: 'Conseil',
-        title: 'Brossage : les 5 erreurs que tout le monde fait',
-        desc: 'Durée trop courte, mauvaise technique... Le Dr Fouenang décrypte les erreurs les plus fréquentes.',
-        img: './blog brossage.webp',
-        content: `
-            <p>Le brossage des dents est un geste quotidien que nous faisons tous, mais très peu le font correctement. Voici les 5 erreurs les plus fréquentes observées au cabinet par le Dr Patrick Fouenang.</p>
-            <h4 class="font-bold text-slate-800 text-base mt-4">1. Se brosser les dents trop vite</h4>
-            <p>Un brossage efficace durable minimum <strong>2 minutes</strong>. La majorité des patients s'arrêtent à 30 secondes. Utilisez un minuteur ou une brosse électrique avec timer intégré.</p>
-            <h4 class="font-bold text-slate-800 text-base mt-4">2. Appuyer trop fort</h4>
-            <p>Brosser fort n'enlève pas plus de plaque. Au contraire, cela abîme l'émail et fait reculer les gencives. Le mouvement doit être <strong>doux et circulaire</strong>.</p>
-            <h4 class="font-bold text-slate-800 text-base mt-4">3. Oublier la langue et les gencives</h4>
-            <p>80% des mauvaises odeurs buccales viennent de la langue. Brossez-la délicatement à chaque séance. Les gencives aussi doivent être effleurées.</p>
-            <h4 class="font-bold text-slate-800 text-base mt-4">4. Garder sa brosse trop longtemps</h4>
-            <p>Une brosse à dents se change <strong>tous les 3 mois</strong> maximum, ou dès que les poils s'écartent. Une brosse usée ne nettoie plus correctement.</p>
-            <h4 class="font-bold text-slate-800 text-base mt-4">5. Ne se brosser qu'une fois par jour</h4>
-            <p>Il faut se brosser les dents <strong>matin et soir</strong>, idéalement après chaque repas. Le brossage du soir est le plus important car la salive diminue la nuit, laissant les bactéries agir librement.</p>
-            <p class="mt-4 font-semibold text-sky-700">Vous avez des questions ? Prenez rendez-vous au cabinet de Douala Akwa pour un bilan bucco-dentaire complet.</p>
-        `
-    },
-    {
-        tag: 'Prévention',
-        title: 'Pourquoi le détartrage est indispensable ?',
-        desc: 'Le tartre est invisible au quotidien mais ravage vos gencives en silence.',
-        img: './detartrage.webp',
-        content: `
-            <p>Beaucoup de patients pensent que le détartrage est une simple formalité esthétique. En réalité, c'est un acte médical essentiel pour préserver votre santé bucco-dentaire sur le long terme.</p>
-            <h4 class="font-bold text-slate-800 text-base mt-4">Qu'est-ce que le tartre ?</h4>
-            <p>Le tartre est de la plaque dentaire qui s'est <strong>minéralisée et durcie</strong> sur vos dents. Contrairement à la plaque molle, il ne peut pas être éliminé par le brossage seul. Seul un professionnel peut le retirer.</p>
-            <h4 class="font-bold text-slate-800 text-base mt-4">Les conséquences d'un tartre non traité</h4>
-            <p>Laissé en place, le tartre provoque :</p>
-            <ul class="list-disc pl-5 space-y-1 mt-2">
-                <li>Des <strong>gingivites</strong> (gencives rouges, gonflées, qui saignent)</li>
-                <li>Des <strong>parodontites</strong> — destruction progressive de l'os autour des dents</li>
-                <li>La <strong>perte des dents</strong> à terme</li>
-                <li>Une <strong>mauvaise haleine</strong> persistent</li>
-            </ul>
-            <h4 class="font-bold text-slate-800 text-base mt-4">À quelle fréquence se faire détartrer ?</h4>
-            <p>Le Dr Fouenang recommande un détartrage <strong>une à deux fois par an</strong> selon votre profil. Certains patients (fumeurs, diabétiques) peuvent nécessiter des séances plus fréquentes.</p>
-            <h4 class="font-bold text-slate-800 text-base mt-4">Est-ce douloureux ?</h4>
-            <p>Non. Le détartrage par ultrasons est rapide et indolore dans la grande majorité des cas. Une légère sensibilité peut apparaître les jours suivants, mais elle disparaît rapidement.</p>
-            <p class="mt-4 font-semibold text-sky-700">Réservez votre séance de détartrage dès aujourd'hui au cabinet Fouenang, Akwa — Douala.</p>
-        `
-    }
-];
+function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function icon(name, cls = '') {
+    return `<svg class="ic ${cls}" aria-hidden="true"><use href="/icons.svg#i-${name}"/></svg>`;
+}
 
 /** ============================================
     INITIALISATION — tout démarre ici
@@ -87,19 +52,30 @@ const BLOG_POSTS = [
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    /* --- MENU MOBILE --- */
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+            const open = menu.classList.toggle('hidden') === false;
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+            toggle.querySelector('use').setAttribute('href', open ? '/icons.svg#i-xmark' : '/icons.svg#i-bars');
+        });
+        menu.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', closeMenu));
+    }
+
     /* --- SERVICES --- */
     const sGrid = document.getElementById('services-grid');
     if (sGrid) {
-        SERVICES.forEach(s => {
-            sGrid.innerHTML += `
+        sGrid.innerHTML = SERVICES.map(s => `
                 <div class="service-card bg-white p-10 rounded-[2rem] text-center">
                     <div class="w-16 h-16 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6">
-                        <i class="fas ${s.icon}"></i>
+                        ${icon(s.icon)}
                     </div>
                     <h3 class="font-bold text-xl mb-4">${s.title}</h3>
                     <p class="text-slate-500 text-sm leading-relaxed">${s.desc}</p>
-                </div>`;
-        });
+                </div>`).join('');
     }
 
     /* --- CHARGEMENT DES FLYERS CMS --- */
@@ -108,39 +84,55 @@ document.addEventListener('DOMContentLoaded', () => {
     /* --- GALERIE --- */
     const gSlider = document.getElementById('gallery-slider');
     if (gSlider) {
-        GALLERY_ITEMS.forEach(item => {
-            gSlider.innerHTML += `
-                <div class="shrink-0 w-full aspect-video md:aspect-[21/9]">
-                    <img src="${item.src}" class="w-full h-full object-cover">
-                </div>`;
-        });
+        gSlider.innerHTML = GALLERY_ITEMS.map((item, i) => `
+                <div class="shrink-0 w-full aspect-[4/3] md:aspect-[21/9]">
+                    <img src="${item.src}" alt="${esc(item.alt)}" width="${item.w}" height="${item.h}" ${i ? 'loading="lazy"' : ''} class="w-full h-full object-cover">
+                </div>`).join('');
     }
 
     /* --- CAS CLINIQUES --- */
     const baSlider = document.getElementById('before-after-slider');
     if (baSlider) {
-        BEFORE_AFTER.forEach(cas => {
-            baSlider.innerHTML += `
-                <div class="shrink-0 w-full p-8 text-center" style="flex: 0 0 100%">
-                    <div class="aspect-video bg-slate-100 rounded-2xl overflow-hidden mb-6">
-                        <img src="${cas.img}" class="w-full h-full object-cover" alt="${cas.title}">
+        baSlider.innerHTML = BEFORE_AFTER.map((cas, i) => {
+            const isBA = cas.type === 'ba';
+            const labels = isBA ? `
+                        <span class="ba-label" style="left:0.75rem">Avant</span>
+                        <span class="ba-label ba-label--after" style="left:calc(50% + 0.75rem)">Après</span>` : '';
+            const cover = cas.sensitive ? `
+                        <div class="sensitive-cover absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-900/60 text-white p-6">
+                            <p class="font-bold text-sm sm:text-base max-w-xs">Photo d'intervention chirurgicale : présence de sang.</p>
+                            <button type="button" onclick="this.closest('.sensitive').classList.add('revealed')" class="inline-flex items-center gap-2 bg-white text-slate-900 font-bold text-sm px-5 py-2.5 rounded-full hover:bg-slate-100">
+                                ${icon('eye')} Afficher la photo
+                            </button>
+                        </div>` : '';
+            const caption = cas.soin
+                ? `<h4 class="font-bold text-lg sm:text-xl">${esc(cas.soin)}</h4>`
+                : `<h4 class="font-bold text-lg sm:text-xl">Cas clinique</h4>`;
+            return `
+                <figure class="shrink-0 w-full p-4 sm:p-8 text-center" style="flex: 0 0 100%">
+                    <div class="relative aspect-square sm:aspect-[16/10] ${isBA ? 'bg-slate-100' : 'bg-slate-900'} rounded-2xl overflow-hidden mb-5 ${cas.sensitive ? 'sensitive' : ''}">
+                        <img src="${cas.img}" alt="${esc(cas.alt)}" width="1280" height="1280" loading="lazy" class="w-full h-full ${isBA ? 'object-cover' : 'object-contain'}">
+                        ${labels}${cover}
                     </div>
-                    <h4 class="font-bold text-xl uppercase tracking-widest">${cas.title}</h4>
-                </div>`;
-        });
+                    <figcaption>${caption}
+                        <p class="text-slate-500 text-xs mt-1">${i + 1} / ${BEFORE_AFTER.length}</p>
+                    </figcaption>
+                </figure>`;
+        }).join('');
     }
 
-    /* --- BLOG (Lecture directe du fichier JSON généré) --- */
+    /* --- BLOG (cartes qui pointent vers les pages /blog/<slug>/) --- */
     const bGrid = document.getElementById('blog-grid');
     if (bGrid) {
         loadCMSPosts(bGrid);
     }
 
-    /* --- AUTO-DÉFILEMENT GALERIE --- */
-    setInterval(() => slideGallery(1), 3000);
-
-    /* --- AUTO-DÉFILEMENT CAS CLINIQUES --- */
-    setInterval(() => slideBA(1), 4000);
+    /* --- AUTO-DÉFILEMENT (s'arrête dès que le visiteur utilise les flèches) --- */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+        galleryTimer = setInterval(() => slideGallery(1), 3000);
+        baTimer = setInterval(() => slideBA(1), 4000);
+    }
 
     /* --- FORMULAIRE WHATSAPP (CORRIGÉ & SÉCURISÉ) --- */
     const waForm = document.getElementById('whatsapp-form');
@@ -160,7 +152,26 @@ document.addEventListener('DOMContentLoaded', () => {
             window.open(`https://wa.me/237699485207?text=${encodeURIComponent(text)}`, '_blank');
         };
     }
+
+    /* --- Lien direct vers la prise de RDV (ex. depuis une page d'article : /#rdv) --- */
+    if (location.hash === '#rdv') openModal();
+
+    /* --- Touche Échap : ferme la fenêtre ouverte --- */
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        closeModal(); closeUrgence(); closeFlyer(); closeMenu();
+    });
 });
+
+function closeMenu() {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (!menu || menu.classList.contains('hidden')) return;
+    menu.classList.add('hidden');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Ouvrir le menu');
+    toggle.querySelector('use').setAttribute('href', '/icons.svg#i-bars');
+}
 
 /** Publication programmée : un élément daté dans le futur reste caché
     jusqu'à sa date. Sans date = visible. **/
@@ -170,98 +181,44 @@ function isPublished(item) {
     return isNaN(d) || d <= new Date();
 }
 
-/** Mise en forme Markdown simple (titres, listes, gras, italique, liens) **/
-function inlineMd(text) {
-    return text
-        .replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-800 font-bold">$1</strong>')
-        .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>')
-        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g,
-            '<a href="$2" target="_blank" rel="noopener" class="text-sky-600 font-semibold underline">$1</a>');
-}
-
-function markdownToHtml(md) {
-    const blocks = md.replace(/\r\n/g, '\n').split(/\n{2,}/);
-    return blocks.map(block => {
-        const lines = block.split('\n').filter(l => l.trim());
-        if (!lines.length) return '';
-        const h = lines[0].match(/^(#{2,4})\s+(.*)$/);
-        if (h && lines.length === 1) {
-            return `<h4 class="font-bold text-slate-800 text-lg mt-6 mb-2">${inlineMd(h[2])}</h4>`;
-        }
-        if (lines.every(l => /^\s*[*-]\s+/.test(l))) {
-            return '<ul class="list-disc pl-5 space-y-2 mb-4 text-slate-600">' +
-                lines.map(l => `<li>${inlineMd(l.replace(/^\s*[*-]\s+/, ''))}</li>`).join('') + '</ul>';
-        }
-        if (lines.every(l => /^\s*\d+[.)]\s+/.test(l))) {
-            return '<ol class="list-decimal pl-5 space-y-2 mb-4 text-slate-600">' +
-                lines.map(l => `<li>${inlineMd(l.replace(/^\s*\d+[.)]\s+/, ''))}</li>`).join('') + '</ol>';
-        }
-        return `<p class="mb-4 text-slate-600 leading-relaxed">${inlineMd(lines.join('<br>'))}</p>`;
-    }).join('');
-}
-
-/** Fonction de chargement du Blog via data.json **/
+/** Blog : data.json (généré par build.js) liste les articles ; seuls ceux dont la
+    page /blog/<slug>/ a été générée (champ "url") et dont la date est passée s'affichent. **/
 async function loadCMSPosts(container) {
     try {
         const response = await fetch('/data.json', { cache: 'no-cache' });
-        
-        if (!response.ok) {
-            throw new Error("Fichier data.json non généré ou introuvable");
-        }
-
+        if (!response.ok) throw new Error("Fichier data.json non généré ou introuvable");
         const data = await response.json();
 
-        if (!data.blog || data.blog.length === 0) {
-            window._allPosts = BLOG_POSTS;
-            displayPosts(container, window._allPosts);
+        const posts = (data.blog || [])
+            .filter(p => p.url && isPublished(p))
+            .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+        if (!posts.length) {
+            container.innerHTML = `<p class="text-slate-400 text-center md:col-span-3 py-10">Nos premiers articles arrivent bientôt.</p>`;
             return;
         }
-
-        // Mapping des champs du CMS vers la structure attendue par l'UI
-        const cmsPosts = data.blog.filter(isPublished).map(post => ({
-            tag: post.tag || 'Actualité',
-            title: post.title,
-            desc: post.desc,
-            img: post.image,      // image venant du CMS
-            content: post.body,   // body venant du CMS
-            date: post.date
-        }));
-
-        // Optionnel : Trier par date
-        cmsPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
-        
-        window._allPosts = [...cmsPosts, ...BLOG_POSTS];
-        displayPosts(container, window._allPosts);
-
+        displayPosts(container, posts);
     } catch (error) {
-        console.warn("Récupération CMS impossible, affichage des articles par défaut :", error);
-        window._allPosts = BLOG_POSTS;
-        displayPosts(container, window._allPosts);
+        console.warn("Récupération des articles impossible :", error);
+        container.innerHTML = `<p class="text-slate-400 text-center md:col-span-3 py-10">Nos articles sont momentanément indisponibles.</p>`;
     }
 }
 
 function displayPosts(container, posts) {
-    container.innerHTML = '';
-    posts.forEach((post, index) => {
-        const tagHTML = post.tag 
-            ? `<span class="absolute top-4 left-4 bg-sky-600 text-white text-[10px] px-3 py-1 rounded-full font-bold uppercase">${post.tag}</span>`
-            : '';
-
-        container.innerHTML += `
-            <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer group">
-                <div class="h-52 bg-slate-200 relative overflow-hidden">
-                    <img src="${post.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172ef3a?w=800&auto=format&fit=crop'">
-                    ${tagHTML}
+    container.innerHTML = posts.map(post => `
+            <a href="${esc(post.url)}" class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition group flex flex-col">
+                <div class="h-52 bg-slate-200 overflow-hidden">
+                    <img src="${esc(post.image)}" alt="" width="800" height="416" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.visibility='hidden'">
                 </div>
-                <div class="p-8">
-                    <h4 class="font-bold text-xl mb-3">${post.title}</h4>
-                    <p class="text-slate-500 text-sm mb-6">${post.desc}</p>
-                    <button onclick="openBlog(${index})" class="text-sky-600 font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
-                        Découvrir l'article <i class="fas fa-arrow-right text-xs"></i>
-                    </button>
+                <div class="p-8 flex flex-col flex-1">
+                    ${post.tag ? `<span class="self-start bg-sky-50 text-sky-700 text-[11px] px-3 py-1 rounded-full font-bold uppercase tracking-wide mb-4">${esc(post.tag)}</span>` : ''}
+                    <h3 class="font-bold text-xl mb-3 text-slate-900" style="font-family:inherit">${esc(post.title)}</h3>
+                    <p class="text-slate-500 text-sm mb-6">${esc(post.desc)}</p>
+                    <span class="mt-auto text-sky-600 font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Lire l'article ${icon('arrow-right', 'text-xs')}
+                    </span>
                 </div>
-            </div>`;
-    });
+            </a>`).join('');
 }
 
 /** Fonction de chargement des Flyers via data.json **/
@@ -293,28 +250,29 @@ async function loadCMSFlyers(containerId) {
 
         window._totalFlyers = flyers.length;
 
-        container.innerHTML = '';
-        flyers.forEach(flyer => {
-            container.innerHTML += `
+        window._flyers = flyers;
+        // Affiche entière (object-contain, pas de rognage) + clic pour l'agrandir en plein écran.
+        container.innerHTML = flyers.map((flyer, i) => `
                 <div class="shrink-0 w-full md:w-1/3 p-4 text-center" style="flex: 0 0 auto;">
-                    <div class="bg-white rounded-[2rem] p-6 shadow-sm hover:shadow-md transition">
-                        <div class="aspect-[3/4] bg-slate-50 rounded-2xl overflow-hidden mb-4">
-                            <img src="${flyer.image}" class="w-full h-full object-cover" alt="${flyer.title}">
+                    <button type="button" onclick="openFlyer(${i})" class="block w-full bg-white rounded-[2rem] p-6 shadow-sm hover:shadow-md transition text-center" aria-label="Agrandir l'affiche : ${esc(flyer.title)}">
+                        <div class="aspect-[2/3] bg-slate-50 rounded-2xl overflow-hidden mb-4">
+                            <img src="${esc(flyer.image)}" class="w-full h-full object-contain" alt="${esc(flyer.title)}" width="853" height="1280" loading="lazy">
                         </div>
-                        <h5 class="font-bold text-lg text-slate-800 line-clamp-1">${flyer.title}</h5>
-                    </div>
-                </div>`;
-        });
+                        <h3 class="font-bold text-lg text-slate-800 leading-snug line-clamp-2 min-h-[3.5rem]" style="font-family:inherit" title="${esc(flyer.title)}">${esc(flyer.title)}</h3>
+                        <span class="text-sky-600 text-xs font-bold">Agrandir l'affiche</span>
+                    </button>
+                </div>`).join('');
 
     } catch (error) {
         console.warn("Impossible de charger les flyers :", error);
-        container.innerHTML = `<p class="text-slate-400 text-center w-full py-10">Retrouvez nos actualités sur nos réseaux sociaux.</p>`;
+        container.innerHTML = `<p class="text-slate-400 text-center w-full py-10">Nos actualités sont momentanément indisponibles.</p>`;
     }
 }
 
 /** NAVIGATION SLIDERS **/
-let gIdx = 0;
-function slideGallery(dir) {
+let gIdx = 0, galleryTimer = null, baTimer = null;
+function slideGallery(dir, manual) {
+    if (manual && galleryTimer) { clearInterval(galleryTimer); galleryTimer = null; }
     const track = document.getElementById('gallery-slider');
     if(!track) return;
     gIdx = (gIdx + dir + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
@@ -342,7 +300,8 @@ function slideFlyers(dir) {
 }
 
 let baIdx = 0;
-function slideBA(dir) {
+function slideBA(dir, manual) {
+    if (manual && baTimer) { clearInterval(baTimer); baTimer = null; }
     const track = document.getElementById('before-after-slider');
     if(!track) return;
     baIdx = (baIdx + dir + BEFORE_AFTER.length) % BEFORE_AFTER.length;
@@ -353,26 +312,20 @@ function slideBA(dir) {
 function openModal() { document.getElementById('modal-rdv')?.classList.replace('hidden', 'flex'); }
 function closeModal() { document.getElementById('modal-rdv')?.classList.replace('flex', 'hidden'); }
 
-function openBlog(index) {
-    const post = (window._allPosts || BLOG_POSTS)[index];
-    
-    let formattedContent = post.content || post.body || '';
-    
-    if (formattedContent && !formattedContent.includes('<p>')) {
-        formattedContent = markdownToHtml(formattedContent);
-    }
-
-    document.getElementById('blog-modal-img').src = post.img;
-    document.getElementById('blog-modal-tag').textContent = post.tag || 'Actualité';
-    document.getElementById('blog-modal-title').textContent = post.title;
-    document.getElementById('blog-modal-content').innerHTML = formattedContent;
-    
-    document.getElementById('modal-blog').classList.replace('hidden', 'flex');
+function openFlyer(i) {
+    const flyer = (window._flyers || [])[i];
+    if (!flyer) return;
+    const img = document.getElementById('flyer-modal-img');
+    img.src = flyer.image; img.alt = flyer.title || '';
+    document.getElementById('flyer-modal-title').textContent = flyer.title || '';
+    document.getElementById('modal-flyer').classList.replace('hidden', 'flex');
     document.body.style.overflow = 'hidden';
 }
 
-function closeBlog() {
-    document.getElementById('modal-blog').classList.replace('flex', 'hidden');
+function closeFlyer() {
+    const m = document.getElementById('modal-flyer');
+    if (!m || m.classList.contains('hidden')) return;
+    m.classList.replace('flex', 'hidden');
     document.body.style.overflow = '';
 }
 

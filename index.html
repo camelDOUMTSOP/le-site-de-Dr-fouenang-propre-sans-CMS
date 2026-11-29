@@ -6,7 +6,6 @@
 
     <title>Patrick FOUENANG - Dentiste & Stomatologiste à Douala Akwa</title>
     <meta name="description" content="Cabinet dentaire Patrick FOUENANG à Douala Akwa, face Palais JIKA. Spécialiste en implantologie, prothèses dentaires, et stomatologie. Prenez RDV au +237 699485207.">
-    <meta name="keywords" content="cabinet dentaire Douala, dentiste Douala, dentiste Akwa, Fouenang, implantologie Douala, prothèse dentaire Douala, dentiste Cameroun, stomatologiste Douala, détartrage Douala, urgence dentaire Douala">
     <meta name="author" content="Patrick FOUENANG">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.drpatrickfouenang.com/">
@@ -20,7 +19,7 @@
     <meta property="og:url" content="https://www.drpatrickfouenang.com/">
     <meta property="og:title" content="Patrick FOUENANG - Dentiste à Douala">
     <meta property="og:description" content="Cabinet dentaire à Douala Akwa. Implantologie, prothèses. Prenez RDV au +237 699485207.">
-    <meta property="og:image" content="https://www.drpatrickfouenang.com/Dr.webp">
+    <meta property="og:image" content="https://www.drpatrickfouenang.com/hero-cabinet-1200.webp">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Cabinet Dentaire Patrick FOUENANG">
 
@@ -50,95 +49,120 @@
         "closes": "18:00"
       },
       "medicalSpecialty": ["Dentistry", "OralSurgery"],
-      "image": "https://www.drpatrickfouenang.com/Dr.webp",
+      "image": "https://www.drpatrickfouenang.com/hero-cabinet-1200.webp",
       "priceRange": "$$",
       "sameAs": []
     }
     </script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Playfair+Display:wght@700&display=swap">
+    <link rel="preload" as="image" href="/hero-cabinet-800.webp" imagesrcset="/hero-cabinet-800.webp 800w, /hero-cabinet-1200.webp 1200w" imagesizes="(min-width: 1024px) 50vw, 100vw">
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body class="bg-white text-slate-800">
 
     <div class="bg-slate-900 text-white py-2 px-4 hidden lg:block">
         <div class="container mx-auto flex justify-between items-center text-xs font-bold uppercase tracking-widest">
-            <span><i class="fas fa-location-dot text-sky-400 mr-2"></i> Akwa, Face Palais JIKA, Douala</span>
-            <span><i class="fas fa-phone text-sky-400 mr-2"></i> +237 699485207</span>
+            <span><svg class="ic text-sky-400 mr-2" aria-hidden="true"><use href="/icons.svg#i-location-dot"/></svg> Akwa, Face Palais JIKA, Douala</span>
+            <a href="tel:+237699485207" class="hover:text-sky-300"><svg class="ic text-sky-400 mr-2" aria-hidden="true"><use href="/icons.svg#i-phone"/></svg> +237 699485207</a>
         </div>
     </div>
 
-    <nav class="sticky top-0 w-full z-50 glass-nav">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-sky-600 rounded-xl flex items-center justify-center text-white shadow-lg">
-                    <i class="fas fa-tooth text-xl"></i>
+    <nav class="sticky top-0 w-full z-50 glass-nav" aria-label="Navigation principale">
+        <div class="container mx-auto px-4 py-3 lg:py-4 flex justify-between items-center gap-3">
+            <a href="#accueil" class="flex items-center space-x-3 min-w-0" aria-label="Cabinet Dentaire Fouenang — accueil">
+                <div class="w-10 h-10 shrink-0 bg-sky-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                    <svg class="ic text-xl" aria-hidden="true"><use href="/icons.svg#i-tooth"/></svg>
                 </div>
-                <div>
-                    <span class="text-lg font-extrabold text-slate-900 block leading-none">CABINET DENTAIRE</span>
+                <div class="min-w-0">
+                    <span class="text-base sm:text-lg font-extrabold text-slate-900 block leading-none">CABINET DENTAIRE</span>
                     <span class="text-[9px] uppercase tracking-[0.3em] text-sky-600 font-bold">FOUENANG</span>
                 </div>
-            </div>
+            </a>
             <div class="hidden lg:flex space-x-8 items-center text-xs font-black text-slate-600 uppercase">
                 <a href="#accueil" class="hover:text-sky-600">Accueil</a>
-                <a href="#services">Services</a>
-                <a href="#galerie">Cabinet</a>
-                <a href="#avant-apres">Résultats</a>
-                <a href="#blog">Blog</a>
-                <button onclick="openModal()" class="bg-sky-600 text-white px-6 py-2.5 rounded-full hover:bg-sky-700 transition">Prendre RDV</button>
+                <a href="#services" class="hover:text-sky-600">Services</a>
+                <a href="#galerie" class="hover:text-sky-600">Cabinet</a>
+                <a href="#avant-apres" class="hover:text-sky-600">Résultats</a>
+                <a href="#blog" class="hover:text-sky-600">Blog</a>
+                <a href="#contact" class="hover:text-sky-600">Contact</a>
+                <button type="button" onclick="openModal()" class="bg-sky-600 text-white px-6 py-2.5 rounded-full hover:bg-sky-700 transition">Prendre RDV</button>
+            </div>
+            <div class="flex lg:hidden items-center gap-2 shrink-0">
+                <button type="button" onclick="openModal()" class="bg-sky-600 text-white text-xs font-bold uppercase px-4 py-2.5 rounded-full hover:bg-sky-700 transition">Prendre RDV</button>
+                <button type="button" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu" class="w-11 h-11 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center hover:bg-slate-200">
+                    <svg class="ic text-xl" aria-hidden="true"><use href="/icons.svg#i-bars"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-100 bg-white shadow-xl">
+            <div class="container mx-auto px-4 py-4 flex flex-col text-base font-bold text-slate-700">
+                <a href="#accueil" class="py-3 border-b border-slate-100">Accueil</a>
+                <a href="#services" class="py-3 border-b border-slate-100">Services</a>
+                <a href="#galerie" class="py-3 border-b border-slate-100">Le cabinet</a>
+                <a href="#avant-apres" class="py-3 border-b border-slate-100">Résultats</a>
+                <a href="#blog" class="py-3 border-b border-slate-100">Blog</a>
+                <a href="#contact" class="py-3 border-b border-slate-100">Contact &amp; horaires</a>
+                <div class="grid grid-cols-2 gap-3 pt-4">
+                    <button type="button" onclick="closeMenu(); openModal()" class="bg-sky-600 text-white py-3.5 rounded-xl hover:bg-sky-700 transition">Prendre RDV</button>
+                    <a href="tel:+237699485207" class="border border-sky-600 text-sky-700 py-3.5 rounded-xl text-center flex items-center justify-center gap-2">
+                        <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-phone"/></svg> Appeler
+                    </a>
+                </div>
+                <p class="text-xs text-slate-500 font-semibold pt-3 text-center">+237 699 48 52 07 · Akwa, face Palais JIKA</p>
             </div>
         </div>
     </nav>
 
-    <section id="accueil" class="relative min-h-[80vh] flex items-center bg-slate-50">
-        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-12">
-            <div class="lg:w-1/2">
-                <h1 class="text-5xl lg:text-7xl font-bold text-slate-900 mb-6 leading-tight">
-                    Votre sourire, notre <span class="text-sky-600 italic">chef-d'œuvre.</span>
-                </h1>
-                <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
-                   Votre référence pour un sourire éclatant et une santé bucco-dentaire optimale à Douala. Une approche moderne pour des soins durables et sans douleur.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <button onclick="openModal()" class="bg-sky-600 text-white px-10 py-5 rounded-2xl font-bold shadow-xl hover:bg-sky-700 transition">Réserver une séance</button>
-                    <a href="#services" class="bg-white border border-slate-200 text-slate-700 px-10 py-5 rounded-2xl font-bold hover:bg-slate-50 transition">Nos Services</a>
-                </div>
+    <section id="accueil" class="relative lg:min-h-[80vh] flex items-center bg-slate-50 py-10 lg:py-16">
+        <div class="container mx-auto px-4 hero-grid">
+            <h1 class="hero-title text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 leading-tight">
+                Votre sourire, notre <span class="text-sky-600 italic whitespace-nowrap">chef-d'œuvre.</span>
+            </h1>
+            <div class="hero-image relative">
+                <div class="absolute -inset-2 lg:-inset-4 bg-sky-100 rounded-[2rem] lg:rounded-[3rem] -rotate-2 lg:-rotate-3" aria-hidden="true"></div>
+                <img src="/hero-cabinet-800.webp"
+                     srcset="/hero-cabinet-800.webp 800w, /hero-cabinet-1200.webp 1200w"
+                     sizes="(min-width: 1024px) 50vw, 100vw"
+                     width="1200" height="800" fetchpriority="high"
+                     alt="Le Dr Patrick Fouenang, en blouse et masque, examine un jeune patient installé au fauteuil dans son cabinet d'Akwa à Douala"
+                     class="relative w-full aspect-[3/2] object-cover rounded-[1.75rem] lg:rounded-[2.5rem] shadow-2xl border-4 border-white">
             </div>
-            <div class="lg:w-1/2 hidden lg:block">
-                <div class="relative">
-                    <div class="absolute -inset-4 bg-sky-100 rounded-[3rem] -rotate-3"></div>
-                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80" class="relative rounded-[2.5rem] shadow-2xl border-4 border-white">
-                </div>
+            <p class="hero-text text-lg text-slate-600 max-w-lg leading-relaxed">
+               Votre référence pour un sourire éclatant et une santé bucco-dentaire optimale à Douala. Une approche moderne pour des soins durables et sans douleur.
+            </p>
+            <div class="hero-actions flex flex-wrap gap-3 sm:gap-4">
+                <button type="button" onclick="openModal()" class="bg-sky-600 text-white px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold shadow-xl hover:bg-sky-700 transition">Réserver une séance</button>
+                <a href="#services" class="bg-white border border-slate-200 text-slate-700 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold hover:bg-slate-50 transition">Nos Services</a>
             </div>
         </div>
     </section>
 
-    <section class="py-24 bg-white">
+    <section id="specialiste" class="py-24 bg-white">
         <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-16">
-            <div class="lg:w-2/5">
+            <div class="lg:w-2/5 w-full">
                 <div class="aspect-square rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="Dr.webp" alt="Patrick FOUENANG" class="w-full h-full object-cover shadow-inner">
+                    <img src="/Dr.webp" alt="Portrait du Dr Patrick Fouenang, dentiste et stomatologiste à Douala" width="715" height="1080" loading="lazy" class="w-full h-full object-cover">
                 </div>
             </div>
             <div class="lg:w-3/5">
                 <span class="text-sky-600 font-bold uppercase tracking-widest text-sm">Votre Spécialiste</span>
                 <h2 class="text-4xl font-bold text-slate-900 mt-4 mb-2">Patrick FOUENANG</h2>
-                <p class="text-slate-600 leading-relaxed mb-4">
-                    <strong class="text-sky-600 font-semibold">Fort de plus de 20 ans d'expérience</strong> au service de la santé bucco-dentaire, Patrick FOUENANG est diplômé de l'Université de Cocody...
-                </p>
                 <p class="text-sky-600 font-bold mb-6 italic">Dentiste & Stomatologiste</p>
                 <p class="text-slate-600 text-lg leading-relaxed mb-8">
-                    Diplômé de l'Université de Cocody (Abidjan, Côte d'Ivoire), Patrick FOUENANG est un ingénieur de la santé bucco-dentaire. Il allie la rigueur à la finesse des travaux de prothèse pour redonner vie à votre sourire.
+                    <strong class="text-sky-600 font-semibold">Fort de plus de 20 ans d'expérience</strong> au service de la santé bucco-dentaire, Patrick FOUENANG est diplômé de l'Université de Cocody (Abidjan, Côte d'Ivoire). Véritable ingénieur de la santé bucco-dentaire, il allie la rigueur à la finesse des travaux de prothèse pour redonner vie à votre sourire.
                 </p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-bold text-slate-700">
-                    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-sky-500"></i> Stomatologiste Diplômé</div>
-                    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-sky-500"></i> Fractures Maxillaire et Mandibulaire</div>
-                    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-sky-500"></i> Prothèses</div>
-                    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-sky-500"></i> Soins de Pointe</div>
-                    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-sky-500"></i> Alignement Dentaire & Orthodontie</div>
-                    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-sky-500"></i> Prothèses Fixes & Bridges</div>
-                </div>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-bold text-slate-700">
+                    <li class="flex items-center gap-3"><svg class="ic text-sky-500" aria-hidden="true"><use href="/icons.svg#i-circle-check"/></svg> Stomatologiste Diplômé</li>
+                    <li class="flex items-center gap-3"><svg class="ic text-sky-500" aria-hidden="true"><use href="/icons.svg#i-circle-check"/></svg> Fractures Maxillaire et Mandibulaire</li>
+                    <li class="flex items-center gap-3"><svg class="ic text-sky-500" aria-hidden="true"><use href="/icons.svg#i-circle-check"/></svg> Prothèses</li>
+                    <li class="flex items-center gap-3"><svg class="ic text-sky-500" aria-hidden="true"><use href="/icons.svg#i-circle-check"/></svg> Soins de Pointe</li>
+                    <li class="flex items-center gap-3"><svg class="ic text-sky-500" aria-hidden="true"><use href="/icons.svg#i-circle-check"/></svg> Alignement Dentaire & Orthodontie</li>
+                    <li class="flex items-center gap-3"><svg class="ic text-sky-500" aria-hidden="true"><use href="/icons.svg#i-circle-check"/></svg> Prothèses Fixes & Bridges</li>
+                </ul>
             </div>
         </div>
     </section>
@@ -152,6 +176,7 @@
             <div id="services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </div>
     </section>
+
     <section id="promotions" class="py-24 bg-white overflow-hidden">
         <div class="container mx-auto px-4 text-center mb-12">
             <h2 class="text-3xl font-bold text-slate-900 uppercase">Nos Offres & Actualités</h2>
@@ -161,8 +186,8 @@
             <div class="overflow-hidden py-4">
                 <div id="flyers-slider" class="flex transition-transform duration-700 ease-in-out gap-4"></div>
             </div>
-            <button onclick="slideFlyers(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-sky-600 rounded-full shadow-lg z-10 hover:bg-sky-50 transition"><i class="fas fa-chevron-left"></i></button>
-            <button onclick="slideFlyers(1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-sky-600 rounded-full shadow-lg z-10 hover:bg-sky-50 transition"><i class="fas fa-chevron-right"></i></button>
+            <button type="button" onclick="slideFlyers(-1)" aria-label="Affiche précédente" class="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-sky-600 rounded-full shadow-lg z-10 hover:bg-sky-50 transition flex items-center justify-center"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-chevron-left"/></svg></button>
+            <button type="button" onclick="slideFlyers(1)" aria-label="Affiche suivante" class="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-sky-600 rounded-full shadow-lg z-10 hover:bg-sky-50 transition flex items-center justify-center"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg></button>
         </div>
     </section>
 
@@ -171,11 +196,11 @@
             <h2 class="text-3xl font-bold text-slate-900 uppercase">Immersion dans notre cabinet</h2>
         </div>
         <div class="max-w-5xl mx-auto relative px-4">
-            <div class="overflow-hidden rounded-[2.5rem] shadow-2xl border border-slate-100">
+            <div class="overflow-hidden rounded-[2rem] lg:rounded-[2.5rem] shadow-2xl border border-slate-100">
                 <div id="gallery-slider" class="flex transition-transform duration-700 ease-in-out"></div>
             </div>
-            <button onclick="slideGallery(-1)" class="absolute left-8 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-sky-600 rounded-full shadow-lg z-10"><i class="fas fa-arrow-left"></i></button>
-            <button onclick="slideGallery(1)" class="absolute right-8 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-sky-600 rounded-full shadow-lg z-10"><i class="fas fa-arrow-right"></i></button>
+            <button type="button" onclick="slideGallery(-1, true)" aria-label="Photo précédente" class="absolute left-6 lg:left-8 top-1/2 -translate-y-1/2 w-11 h-11 lg:w-12 lg:h-12 bg-white/90 text-sky-600 rounded-full shadow-lg z-10 flex items-center justify-center"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-arrow-left"/></svg></button>
+            <button type="button" onclick="slideGallery(1, true)" aria-label="Photo suivante" class="absolute right-6 lg:right-8 top-1/2 -translate-y-1/2 w-11 h-11 lg:w-12 lg:h-12 bg-white/90 text-sky-600 rounded-full shadow-lg z-10 flex items-center justify-center"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-arrow-right"/></svg></button>
         </div>
     </section>
 
@@ -189,8 +214,8 @@
                 <div id="before-after-slider" class="flex transition-transform duration-700 ease-in-out"></div>
             </div>
             <div class="flex justify-center gap-4 mt-8">
-                <button onclick="slideBA(-1)" class="w-14 h-14 border-2 border-white/20 rounded-full hover:bg-white hover:text-slate-900 transition"><i class="fas fa-chevron-left"></i></button>
-                <button onclick="slideBA(1)" class="w-14 h-14 border-2 border-white/20 rounded-full hover:bg-white hover:text-slate-900 transition"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" onclick="slideBA(-1, true)" aria-label="Cas précédent" class="w-14 h-14 border-2 border-white/20 rounded-full hover:bg-white hover:text-slate-900 transition flex items-center justify-center"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-chevron-left"/></svg></button>
+                <button type="button" onclick="slideBA(1, true)" aria-label="Cas suivant" class="w-14 h-14 border-2 border-white/20 rounded-full hover:bg-white hover:text-slate-900 transition flex items-center justify-center"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg></button>
             </div>
         </div>
     </section>
@@ -202,38 +227,45 @@
         </div>
     </section>
 
-    <div id="modal-blog" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
-        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative">
-            <button onclick="closeBlog()" class="sticky top-4 left-full mr-4 float-right w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 z-10">
-                <i class="fas fa-times"></i>
-            </button>
-            <img id="blog-modal-img" src="" class="w-full h-64 object-cover rounded-t-[2rem]">
-            <div class="p-8">
-                <span id="blog-modal-tag" class="bg-sky-600 text-white text-[10px] px-3 py-1 rounded-full font-bold uppercase"></span>
-                <h3 id="blog-modal-title" class="text-2xl font-bold mt-4 mb-6 text-slate-900"></h3>
-                <div id="blog-modal-content" class="text-slate-600 leading-relaxed space-y-4 text-sm"></div>
+    <footer id="contact" class="bg-slate-900 text-white pt-16 pb-36 sm:pb-28 lg:pb-16 border-t border-white/10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-sm">
+                <div>
+                    <p class="text-sky-400 font-bold mb-4 uppercase tracking-[0.3em]">Patrick FOUENANG</p>
+                    <p class="text-slate-300 leading-relaxed">Cabinet dentaire — Dentiste &amp; Stomatologiste</p>
+                    <p class="text-slate-300 mt-4 flex gap-3"><svg class="ic text-sky-400 mt-1 shrink-0" aria-hidden="true"><use href="/icons.svg#i-location-dot"/></svg><span>Akwa, face du Palais JIKA<br>Douala, Cameroun</span></p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Cabinet+Dentaire+Fouenang+Akwa+Palais+JIKA+Douala" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-4 text-sky-400 font-bold hover:text-sky-300">
+                        <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-map-location-dot"/></svg> Voir sur Google Maps
+                    </a>
+                </div>
+                <div>
+                    <p class="font-bold uppercase tracking-widest text-xs text-slate-400 mb-4">Nous contacter</p>
+                    <a href="tel:+237699485207" class="flex items-center gap-3 text-lg font-bold hover:text-sky-300">
+                        <svg class="ic text-sky-400" aria-hidden="true"><use href="/icons.svg#i-phone"/></svg> +237 699 48 52 07
+                    </a>
+                    <a href="https://wa.me/237699485207?text=Bonjour%20Patrick%20FOUENANG%2C%20je%20consulte%20votre%20site%20internet%20et%20je%20souhaite%20entrer%20en%20contact%20avec%20le%20cabinet." target="_blank" rel="noopener" class="flex items-center gap-3 mt-3 font-bold hover:text-green-300">
+                        <svg class="ic text-[#25D366] text-lg" aria-hidden="true"><use href="/icons.svg#i-whatsapp"/></svg> Écrire sur WhatsApp
+                    </a>
+                    <button type="button" onclick="openModal()" class="mt-5 bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 rounded-full transition">Prendre rendez-vous</button>
+                </div>
+                <div>
+                    <p class="font-bold uppercase tracking-widest text-xs text-slate-400 mb-4">Horaires</p>
+                    <p class="flex items-start gap-3 text-slate-300"><svg class="ic text-sky-400 mt-1" aria-hidden="true"><use href="/icons.svg#i-clock"/></svg><span>Du lundi au samedi<br><strong class="text-white">8 h – 18 h</strong></span></p>
+                    <p class="text-slate-400 mt-3">Fermé le dimanche</p>
+                </div>
             </div>
-        </div>
-    </div>
-
-    <footer class="bg-slate-900 text-white py-16 border-t border-white/10">
-        <div class="container mx-auto px-4 text-center">
-            <p class="text-sky-500 font-bold mb-4 uppercase tracking-[0.3em]">Patrick FOUENANG</p>
-            <p class="text-slate-400 text-sm">Akwa, Face du palais JIKA, Douala, Cameroun</p>
-            <div class="flex justify-center space-x-6 mt-8">
-                <a href="#" class="text-2xl hover:text-sky-400"><i class="fab fa-facebook"></i></a>
-                <a href="#" class="text-2xl hover:text-sky-400"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="text-2xl hover:text-sky-400"><i class="fab fa-tiktok"></i></a>
-            </div>
+            <p class="text-center text-slate-500 text-xs mt-12 pt-8 border-t border-white/10">© Cabinet Dentaire Patrick FOUENANG — Douala, Cameroun</p>
         </div>
     </footer>
 
-    <div id="modal-rdv" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
-        <div class="bg-white rounded-[2rem] w-full max-w-md p-8 relative">
-            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900"><i class="fas fa-times text-xl"></i></button>
-            <h3 class="text-2xl font-bold mb-6 text-center">Réserver une consultation</h3>
+    <div id="modal-rdv" role="dialog" aria-modal="true" aria-labelledby="modal-rdv-title" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
+        <div class="bg-white rounded-[2rem] w-full max-w-md p-6 sm:p-8 relative">
+            <button type="button" onclick="closeModal()" aria-label="Fermer" class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-100"><svg class="ic text-xl" aria-hidden="true"><use href="/icons.svg#i-xmark"/></svg></button>
+            <h3 id="modal-rdv-title" class="text-2xl font-bold mb-6 text-center px-10">Réserver une consultation</h3>
             <form id="whatsapp-form" class="space-y-4">
-                <input type="text" id="p-name" placeholder="Votre Nom Complet" required class="w-full p-4 rounded-xl bg-slate-50 border-none ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-sky-600">
+                <label for="p-name" class="sr-only">Votre nom complet</label>
+                <input type="text" id="p-name" placeholder="Votre Nom Complet" required autocomplete="name" class="w-full p-4 rounded-xl bg-slate-50 border-none ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-sky-600">
+                <label for="p-motif" class="sr-only">Motif de la consultation</label>
                 <select id="p-motif" class="w-full p-3 border rounded-xl bg-white text-slate-700" required>
                     <option value="" disabled selected hidden>Choisir votre motif</option>
                     <option value="Consultation Générale">Consultation Générale</option>
@@ -247,29 +279,40 @@
         </div>
     </div>
 
-    <a href="https://wa.me/237699485207?text=Bonjour%20Patrick%20FOUENANG%2C%20je%20consulte%20votre%20site%20internet%20et%20je%20souhaite%20entrer%20en%20contact%20avec%20le%20cabinet." target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition duration-300">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <div id="modal-flyer" role="dialog" aria-modal="true" aria-label="Affiche agrandie" class="fixed inset-0 z-[150] hidden items-center justify-center p-4 bg-slate-900/90 backdrop-blur-md" onclick="if(event.target===this)closeFlyer()">
+        <div class="relative max-w-lg w-full">
+            <button type="button" onclick="closeFlyer()" aria-label="Fermer l'affiche" class="absolute -top-2 -right-2 sm:-top-4 sm:-right-4 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center text-slate-700 hover:bg-slate-100 z-10"><svg class="ic text-xl" aria-hidden="true"><use href="/icons.svg#i-xmark"/></svg></button>
+            <img id="flyer-modal-img" src="" alt="" class="w-full max-h-[85vh] object-contain rounded-2xl bg-white">
+            <p id="flyer-modal-title" class="text-white text-center font-bold mt-3"></p>
+        </div>
+    </div>
 
-    <button onclick="openUrgence()" class="fixed bottom-24 right-6 z-50 bg-red-600 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 font-bold text-sm urgence-pulse">
-        <i class="fas fa-circle-exclamation text-lg"></i>
-        URGENCE
-    </button>
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
+        <button type="button" onclick="openUrgence()" aria-label="Urgence dentaire : contacter le cabinet" class="bg-red-600 text-white w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full shadow-2xl flex items-center justify-center gap-2 font-bold text-sm urgence-pulse">
+            <svg class="ic text-xl sm:text-lg" aria-hidden="true"><use href="/icons.svg#i-circle-exclamation"/></svg>
+            <span class="hidden sm:inline">URGENCE</span>
+        </button>
+        <a href="https://wa.me/237699485207?text=Bonjour%20Patrick%20FOUENANG%2C%20je%20consulte%20votre%20site%20internet%20et%20je%20souhaite%20entrer%20en%20contact%20avec%20le%20cabinet." target="_blank" rel="noopener" aria-label="Contacter le cabinet sur WhatsApp" class="bg-[#25D366] text-white w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl sm:text-3xl hover:scale-110 transition duration-300">
+            <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-whatsapp"/></svg>
+        </a>
+    </div>
 
-    <div id="modal-urgence" class="fixed inset-0 z-[300] hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
-        <div class="bg-white rounded-[2rem] w-full max-w-md p-8 relative border-t-4 border-red-600">
-            <button onclick="closeUrgence()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-900">
-                <i class="fas fa-times text-xl"></i>
+    <div id="modal-urgence" role="dialog" aria-modal="true" aria-labelledby="modal-urgence-title" class="fixed inset-0 z-[300] hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
+        <div class="bg-white rounded-[2rem] w-full max-w-md p-6 sm:p-8 relative border-t-4 border-red-600">
+            <button type="button" onclick="closeUrgence()" aria-label="Fermer" class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-100">
+                <svg class="ic text-xl" aria-hidden="true"><use href="/icons.svg#i-xmark"/></svg>
             </button>
             <div class="text-center mb-6">
                 <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-tooth text-red-600 text-2xl"></i>
+                    <svg class="ic text-red-600 text-2xl" aria-hidden="true"><use href="/icons.svg#i-tooth"/></svg>
                 </div>
-                <h3 class="text-2xl font-bold text-slate-900">Consultation d'Urgence</h3>
-                <p class="text-slate-500 text-sm mt-2">Décrivez brièvement votre douleur — nous allons vous répondre immédiatement.</p>
+                <h3 id="modal-urgence-title" class="text-2xl font-bold text-slate-900 px-8">Consultation d'Urgence</h3>
+                <p class="text-slate-500 text-sm mt-2">Décrivez brièvement votre douleur — le cabinet vous répondra dans les meilleurs délais.</p>
             </div>
             <div class="space-y-4">
-                <input type="text" id="u-name" placeholder="Votre prénom" required class="w-full p-4 rounded-xl bg-slate-50 ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-red-500 text-sm">
+                <label for="u-name" class="sr-only">Votre prénom</label>
+                <input type="text" id="u-name" placeholder="Votre prénom" required autocomplete="given-name" class="w-full p-4 rounded-xl bg-slate-50 ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-red-500 text-sm">
+                <label for="u-type" class="sr-only">Type d'urgence</label>
                 <select id="u-type" class="w-full p-4 rounded-xl bg-slate-50 ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-red-500 text-sm text-slate-700" required>
                     <option value="" disabled selected hidden>Choisir votre type d'urgence</option>
                     <option value="Douleur intense">🔴 Douleur dentaire intense</option>
@@ -279,15 +322,15 @@
                     <option value="Traumatisme">🚨 Traumatisme / choc au visage</option>
                     <option value="Autre urgence">⚠️ Autre urgence</option>
                 </select>
-                <button onclick="envoyerUrgence()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-3">
-                    <i class="fab fa-whatsapp text-xl"></i>
+                <button type="button" onclick="envoyerUrgence()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-3">
+                    <svg class="ic text-xl" aria-hidden="true"><use href="/icons.svg#i-whatsapp"/></svg>
                     Contacter le Cabinet maintenant
                 </button>
             </div>
-            <p class="text-center text-xs text-slate-400 mt-4">Réponse rapide — disponible 7j/7</p>
+            <p class="text-center text-xs text-slate-500 mt-4">Cabinet ouvert du lundi au samedi, de 8 h à 18 h.</p>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="/script.js"></script>
 </body>
 </html>

@@ -1,12 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Playfair+Display:wght@700&display=swap');
+/* Polices chargées par <link> dans le <head> (plus rapide qu'un @import). */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* les ancres ne passent pas sous le menu collant */
+}
 
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    scroll-behavior: smooth;
 }
 
 h1, h2, h3 {
     font-family: 'Playfair Display', serif;
+}
+
+/* Icônes SVG locales (remplacent Font Awesome) : <svg class="ic"><use href="/icons.svg#i-..."/></svg> */
+.ic {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    flex-shrink: 0;
 }
 
 .glass-nav {
@@ -15,7 +29,35 @@ h1, h2, h3 {
     border-bottom: 1px solid rgba(0,0,0,0.05);
 }
 
-#gallery-slider video, #gallery-slider img {
+/* Héros : titre, photo, texte, boutons.
+   Mobile : la photo vient juste sous le titre. Ordinateur : photo à droite. */
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "image" "text" "actions";
+    row-gap: 1.5rem;
+}
+.hero-title   { grid-area: title; }
+.hero-image   { grid-area: image; margin: 0.5rem 0.5rem 0.5rem; }
+.hero-text    { grid-area: text; }
+.hero-actions { grid-area: actions; }
+
+@media (min-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas: "title image" "text image" "actions image";
+        column-gap: 3rem;
+        row-gap: 0;
+        align-content: center;
+    }
+    .hero-title { align-self: end; margin-bottom: 1.5rem; }
+    .hero-text { margin-bottom: 2rem; }
+    .hero-actions { align-self: start; }
+    .hero-image { align-self: center; margin: 0; }
+}
+
+#gallery-slider img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -30,6 +72,7 @@ h1, h2, h3 {
     transform: translateY(-10px);
     box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1);
 }
+
 /* Bouton urgence pulsant */
 .urgence-pulse {
     animation: urgencePulse 1.8s infinite;
@@ -46,6 +89,31 @@ h1, h2, h3 {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .urgence-pulse { animation: none; }
+    html { scroll-behavior: auto; }
+}
+
+/* Étiquettes Avant / Après posées sur chaque moitié des photos comparatives */
+.ba-label {
+    position: absolute;
+    top: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(15, 23, 42, 0.85);
+}
+.ba-label--after { background: rgba(2, 132, 199, 0.95); }
+
+/* Image sensible (chirurgie) floutée tant que le visiteur ne choisit pas de la voir */
+.sensitive img { filter: blur(28px); transform: scale(1.1); }
+.sensitive.revealed img { filter: none; transform: none; }
+.sensitive.revealed .sensitive-cover { display: none; }
+
 /* Le slider de flyers affiche 3 cartes a la fois en desktop (md:w-1/3),
    mais gap-4 (16px) entre elles n'est pas soustrait par ce pourcentage :
    3 cartes + 2 gaps depassent alors le conteneur de 2*16px. */
@@ -53,4 +121,9 @@ h1, h2, h3 {
     #flyers-slider > * {
         width: calc(33.3333% - 0.6667rem);
     }
+}
+
+/* Contenu des articles de blog (pages /blog/...) */
+.article-body h2, .article-body h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }

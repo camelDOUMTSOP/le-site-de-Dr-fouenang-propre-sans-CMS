@@ -1,13 +1,18 @@
-name: Régénère data.json
+name: Régénère data.json, les pages du blog et le sitemap
 
 # Chaque fois qu'un article ou un flyer est publié/modifié via /admin,
-# data.json est reconstruit et renvoyé sur main. Cloudflare redéploie ensuite.
+# data.json, blog/ (une page par article) et sitemap.xml sont reconstruits et
+# renvoyés sur main. Cloudflare redéploie ensuite.
+# Le passage quotidien publie les articles programmés dont la date est arrivée
+# (les articles sont programmés à 9 h, heure de Douala = 8 h UTC).
 on:
   push:
     branches: [main]
     paths:
       - '_posts/**'
       - 'build.js'
+  schedule:
+    - cron: '17 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,15 +31,15 @@ jobs:
         with:
           node-version: 20
       - run: node build.js
-      - name: Enregistre data.json s'il a changé
+      - name: Enregistre les fichiers générés s'ils ont changé
         run: |
-          if git diff --quiet -- data.json; then
-            echo "data.json déjà à jour"
+          git add -A data.json sitemap.xml blog
+          if git diff --cached --quiet; then
+            echo "Fichiers générés déjà à jour"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git commit -m "Régénère data.json"
+          git commit -m "Régénère data.json, blog/ et sitemap.xml"
           git pull --rebase origin main
           git push origin HEAD:main

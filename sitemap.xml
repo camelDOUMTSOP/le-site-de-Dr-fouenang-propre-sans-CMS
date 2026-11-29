@@ -2,8 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.drpatrickfouenang.com/</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-11-23</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.drpatrickfouenang.com/blog/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.drpatrickfouenang.com/blog/implant-dentaire-deroulement-etape-par-etape/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.drpatrickfouenang.com/blog/mal-de-dents-la-nuit-que-faire/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.drpatrickfouenang.com/blog/pourquoi-vos-gencives-saignent-elles-et-comment-y-remedier/</loc>
+    <lastmod>2026-07-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.drpatrickfouenang.com/blog/brossage-les-5-erreurs-que-tout-le-monde-fait/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.drpatrickfouenang.com/blog/pourquoi-le-detartrage-est-indispensable/</loc>
+    <priority>0.7</priority>
   </url>
 </urlset>
